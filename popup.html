@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <span class="header-icon">/.*/ </span>
+      <span class="header-title">Regex Tester</span>
+    </div>
+    <div class="header-right">
+      <button id="theme-toggle" class="icon-btn" aria-label="Switch to light theme">
+        <svg id="theme-icon-moon" class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M13.9 9.77a6 6 0 01-7.67-7.67A6 6 0 1013.9 9.77z" fill="currentColor"/>
+        </svg>
+        <svg id="theme-icon-sun" class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" style="display:none">
+          <circle cx="8" cy="8" r="3.5" fill="currentColor"/>
+          <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button id="help-btn" class="icon-btn" aria-label="Regex syntax reference">?</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="field-group">
+      <label class="field-label">Pattern</label>
+      <div class="pattern-row">
+        <input type="text" id="pattern-input" class="mono-input" aria-label="Regular expression pattern" spellcheck="false" autocomplete="off">
+        <button id="copy-regex-btn" class="icon-btn copy-btn" aria-label="Copy regex to clipboard">
+          <svg class="icon" width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M3 11V3a1 1 0 011-1h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="flags-row">
+      <div class="flags-group">
+        <button class="flag-toggle active" data-flag="g" role="checkbox" aria-checked="true" aria-label="Global flag">g</button>
+        <button class="flag-toggle" data-flag="i" role="checkbox" aria-checked="false" aria-label="Case-insensitive flag">i</button>
+        <button class="flag-toggle" data-flag="m" role="checkbox" aria-checked="false" aria-label="Multiline flag">m</button>
+        <button class="flag-toggle" data-flag="s" role="checkbox" aria-checked="false" aria-label="DotAll flag">s</button>
+      </div>
+      <span id="match-count" class="match-count" aria-live="polite">0 matches</span>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Test Text</label>
+      <div class="text-area-wrapper">
+        <div id="highlight-layer" class="highlight-layer" aria-hidden="true"></div>
+        <textarea id="test-text" class="mono-textarea" aria-label="Test text input" spellcheck="false"></textarea>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Explanation</label>
+      <div id="explanation" class="card" aria-live="polite">Enter a regex pattern to see its explanation.</div>
+    </div>
+
+    <div id="groups-section" class="field-group" aria-label="Capture groups" aria-live="polite" style="display:none">
+      <label class="field-label">Capture Groups</label>
+      <div id="groups-container" class="groups-container"></div>
+    </div>
+
+    <div class="actions-row">
+      <button id="copy-matches-btn" class="action-btn" aria-label="Copy all matches to clipboard">Copy Matches</button>
+    </div>
+  </main>
+
+  <div id="rate-banner" class="rate-banner" role="complementary" aria-label="Rate this extension" style="display:none">
+    <span class="rate-text">Enjoying Regex Tester? <a id="rate-link" href="#" class="rate-link">Rate it &#9733;</a></span>
+    <button id="rate-dismiss" class="icon-btn rate-dismiss" aria-label="Dismiss rate prompt">&times;</button>
+  </div>
+
+  <div id="help-overlay" class="help-overlay" style="display:none">
+    <div class="help-card">
+      <h3 class="help-title">Regex Quick Reference</h3>
+      <table class="help-table">
+        <tr><td class="help-token">.</td><td>Any character</td></tr>
+        <tr><td class="help-token">\d</td><td>Digit (0-9)</td></tr>
+        <tr><td class="help-token">\w</td><td>Word character (a-z, A-Z, 0-9, _)</td></tr>
+        <tr><td class="help-token">\s</td><td>Whitespace</td></tr>
+        <tr><td class="help-token">*</td><td>0 or more</td></tr>
+        <tr><td class="help-token">+</td><td>1 or more</td></tr>
+        <tr><td class="help-token">?</td><td>0 or 1 (optional)</td></tr>
+        <tr><td class="help-token">{n}</td><td>Exactly n times</td></tr>
+        <tr><td class="help-token">[abc]</td><td>Character class</td></tr>
+        <tr><td class="help-token">(...)</td><td>Capture group</td></tr>
+        <tr><td class="help-token">|</td><td>Alternation (or)</td></tr>
+        <tr><td class="help-token">^</td><td>Start of string/line</td></tr>
+        <tr><td class="help-token">$</td><td>End of string/line</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
